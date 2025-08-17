@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
+@import 'tailwindcss';
+
+
+:root {
+  --primary: #000;
+  --primaryColor: #444444;
+  --paginationStyle: #17bdc8;
+}
+
+@theme {
+  --radius-rounded: 10px;
+  --font-main: 'Almarai', sans-serif;
+  --color-primary: #000;
+  --color-secondary: #444444;
+  --color-primary-light: #effafb;
+  --color-light: #f0f1f1;
+  --color-body: #f9fafe;
+  --color-gray: #939393;
+  --color-gray-light: #e5e7eb;
+  --color-body-secondary: #ffffff;
+  --color-MainBackground: #f3f4f6; 
+  --color-borderInput: #e9e9e9;
+  --color-borderInput: #e9e9e9;
+  --color-portfolioBox: #f3f4f6;
+  --color-websiteBoxColor: #effafb;
+  --color-websiteNavbar: #0a1c2e;
+  --color-websiteSlider: #d1d5db;
+  --color-websiteSliderBorder: #e6e6e6;
+  --color-websiteSliderText: #6b7280;
+  --color-websiteFooter: #e6f0f9;
+  --color-serviceDetailsBorder: #dee2e6;
+  --shadow-shadow: "0px 0px 6px 0px #A0A0A00D",
+}
+
+@custom-variant hover (&:hover);
+
+
+@utility container {
+  width: 100%;
+  padding-inline: 1rem;
+  margin-inline: auto;
+  @variant sm {
+      max-width: 100%;
+      padding-inline: 1rem;
+  }
+
+  @variant md {
+      max-width: 100%;
+      padding-inline: 1.5rem;
+  }
+
+  @variant lg {
+      max-width: 100%;
+      padding-inline: 2rem;
+  }
+
+  @variant xl {
+      max-width: 100%;
+      padding-inline: 2rem;
+  }
+
+  @variant 2xl {
+      max-width: 100%;
+      padding-inline: 2rem;
+  }
+}
+
+* {
+  box-sizing: border-box !important;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Almarai', sans-serif;
+  @apply capitalize;
+  /* @apply !bg-white; */
+}
+
+section {
+  @apply my-10;
+}
+
+section[aria-live='polite'] {
+  @apply !m-0;
+}
+
+/* aside menu  */
+
+.ant-menu-light .ant-menu-item-selected {
+  @apply !bg-primary !text-white;
+}
+
+.ant-menu-light .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  @apply !bg-primary !text-white;
+}
+
+.ant-menu-light
+  .ant-menu-submenu-selected
+  > .ant-menu-submenu-title
+  .ant-menu-title-content {
+  @apply !text-white;
+}
+
+.ant-menu-inline > .ant-menu-item,
+.ant-menu-vertical > .ant-menu-item,
+.ant-menu-inline > .ant-menu-submenu > .ant-menu-submenu-title {
+  @apply !h-[48px];
+}
+.ant-menu-inline-collapsed > .ant-menu-item,
+.ant-menu-inline-collapsed .ant-menu-vertical > .ant-menu-item,
+.ant-menu-inline-collapsed > .ant-menu-submenu > .ant-menu-submenu-title {
+  @apply !h-[40px];
+}
+.ant-menu-submenu .ant-menu-item {
+  @apply !h-[40px];
+}
+.ant-menu-item {
+  @apply flex items-center;
+}
+
+.ant-select-outlined:not(.ant-select-customize-input) .ant-select-selector {
+  @apply bg-transparent !py-3;
+}
+.ant-select-focused.ant-select-outlined:not(.ant-select-disabled):not(
+    .ant-select-customize-input
+  ):not(.ant-pagination-size-changer)
+  .ant-select-selector {
+  @apply shadow-none border-primary;
+}
+/* modal  */
+.dashboard-modal .ant-modal-content {
+  @apply !p-0;
+}
+.dashboard-modal .ant-modal-title {
+  color: white !important;
+}
+
+.dashboard-modal .ant-modal-close-icon {
+  color: white !important;
+}
+
+.dashboard-modal .ant-modal-header {
+  @apply !bg-primary !p-4;
+}
+.dashboard-modal .ant-modal-body {
+  @apply !p-4;
+}
+
+/* uploader  */
+.image-upload-form .ant-upload.ant-upload-select {
+  background-color: #f6f6f6 !important;
+  cursor: pointer !important;
+  width: 100% !important;
+  min-height: 120px !important;
+  border: 2px dotted #7b7b7b17 !important;
+  border-radius: 7px !important;
+  transition: 0.3s;
+  @apply !py-5;
+}
+.image-upload-form .ant-upload.ant-upload-select:hover {
+  border: 2px dotted var(--primaryColor) !important;
+}
+/* drawer */
+.ant-drawer .ant-drawer-header-title {
+  @apply !justify-between;
+}
+.ant-drawer .ant-drawer-title {
+  @apply text-end;
+}
+/* table  */
+.ant-table-thead .ant-table-cell {
+  /* @apply !text-primary !bg-primary/20; */
+  color: white !important;
+  background-color: var(--primary) !important;
+}
+
+.ant-pagination-item.ant-pagination-item-active {
+  @apply !bg-primary !text-white;
+}
+
+.ant-pagination .ant-pagination-item-active a {
+  @apply !text-white;
+}
+
+.ant-table-wrapper .ant-table-pagination.ant-pagination {
+  @apply !m-0 !py-3 bg-white rounded-ee-lg rounded-es-lg;
+}
+
+.table-actions .ant-dropdown-menu {
+  @apply !p-2 !rounded-lg !min-w-48 !divide-y !divide-slate-200;
+}
+.table-actions .ant-dropdown-menu-item {
+  @apply !rounded-none;
+}
+
+/* antd select 
+.ant-select-selection-wrap {
+  @apply !px-4;
+} */
+
+.react-select__control {
+  border: 1px solid #e9e9e9 !important;
+  border-radius: 0.5rem;
+  box-shadow: none;
+  padding: 3.5px;
+}
+
+.react-select__control--is-focused {
+  border-color: #17bdc8 !important;
+}
+
+.react-select__control--is-disabled {
+  background-color: #f9f9f9;
+  cursor: not-allowed;
+}
+
+.react-select__multi-value {
+  background-color: #17bdc8 !important;
+  border-radius: 6px;
+  /* padding:110px; */
+}
+
+/* Label inside each tag */
+.react-select__multi-value__label {
+  color: white !important;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+/* Remove button (×) in each tag */
+.react-select__multi-value__remove {
+  color: white !important;
+  cursor: pointer;
+}
+
+.react-select__multi-value__remove:hover {
+  background-color: #bae6fd;
+  color: #075985;
+}
+
+.otp-input .ant-input {
+  width: 300px !important;
+  height: 200px !important;
+  font-size: 20px;
+  text-align: center;
+}
+.ant-otp-rtl {
+  direction: ltr !important;
+}
+/* antd radio gruop payment methods  */
+
+.payment-methods .ant-radio-button-wrapper.ant-radio-button-wrapper-block {
+  @apply !w-full  !h-[75px] !grid !place-items-center;
+}
+
+.custom-tabs .ant-tabs-tab {
+  padding: 12px 24px; /* top/bottom, left/right */
+}
+.ant-tabs-tabpane {
+  padding: 24px;
+}
+
+.ant-pagination-options-size-changer {
+  display: none !important;
+}
+
+.custom-pagination .ant-pagination-item a {
+  color: var(--paginationStyle); /* Tailwind rose-500 equivalent */
+}
+
+.custom-pagination .ant-pagination-item-active a {
+  background-color: var(--paginationStyle);
+  border: none !important;
+}
+
+.custom-pagination .ant-pagination-prev .ant-pagination-item-link,
+.custom-pagination .ant-pagination-next .ant-pagination-item-link {
+  color: var(--paginationStyle);
+}
+
+.custom-pagination .ant-pagination-prev:hover .ant-pagination-item-link,
+.custom-pagination .ant-pagination-next:hover .ant-pagination-item-link {
+  background-color: var(--paginationStyle);
+  color: white;
+}
+.custom-pagination .ant-pagination-item-active {
+  border: none !important;
+  background-color: var(--paginationStyle);
+  box-shadow: none;
+}
+
+.custom-pagination .ant-pagination-item-active a {
+  border: none !important;
+  background-color: transparent; /* Keep transparent if you want to color the parent */
+}
+
+.custom-image-style {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  border: 4px solid red;
+}
+
+.no-border-select .ant-select-selector {
+  @apply !border-none !text-websiteSliderText;
+}
+.custom-collapse {
+  @apply !bg-transparent  !p-[0px] ;
+}
+.custom-collapse .ant-collapse-header {
+  @apply !py-5 !px-0; 
+}
+.custom-collapse .ant-collapse-content-box {
+  @apply !p-0; 
+}
+.custom-panel > .ant-collapse-content > .ant-select,
+.ant-select-selector {
+  @apply !bg-white;
+}
+
+.custom-slider .ant-slider-track {
+  @apply !bg-primary;
+}
+
+.custom-slider .ant-slider-handle::after {
+  @apply border-primary !border;
+}
+
+.custom-skeleton .ant-skeleton-paragraph > li {
+  @apply !bg-gray-400/20;
+}
+
+.ant-popover-inner {
+  @apply !p-0;
+}
+
+/* Scrollbar Styles */
+.scrollbar::-webkit-scrollbar {
+  @apply !w-[8px] 
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  @apply !bg-transparent
+}
+.scrollbar::-webkit-scrollbar-thumb {
+  @apply !bg-primary !rounded-[4px] !min-h-[30px]
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply !bg-[#999999]
+}
+
+
+.ant-select-prefix{
+  @apply bg-gray/40 font-bold h-full grid place-items-center w-[70px]
+}
+
+.select-prefix .ant-select-single:not(.ant-select-customize-input) .ant-select-selector {
+  @apply !p-0 overflow-hidden ;
+}

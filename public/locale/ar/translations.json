@@ -1,0 +1,373 @@
+{
+  "fatora":"فاتورة",
+  "loginDashboard":{
+    "desc":"تسجيل الدخول إلى النظام"
+  },
+"aside": {
+  "home": "الرئيسية",
+  "account": "الحساب",
+  "accountSetting": "إعدادات الحساب",
+  "updateProfile": "تحديث ملفك الشخصي",
+  "upgradeProfile": "ترقية الملف الشخصي",
+  "portfolios": "الأعمال",
+  "wallet": "المحفظة",
+  "consultants":"الاستشاريين",
+  "Account": "الحساب",
+  "UpgradeProfile": "ترقية الملف الشخصي",
+  "UpdateYourProfile": "تحديث ملفك الشخصي",
+  "AccountSetting": "إعدادات الحساب",
+  "Portfolios": "الأعمال",
+  "services": "الخدمات",
+  "system": "إعدادات النظام",
+  "requestedServices": "الخدمات المطلوبة",
+  "contract": "العقد",
+  "all": "الكل",
+  "completed": "مكتمل",
+  "pending": "قيد الانتظار",
+  "offered": "تم العرض",
+  "cancelled": "أُلغي",
+  "create": "إنشاء",
+  "myOwnServices": "خدماتي الخاصة",
+  "consultations": "الاستشارات",
+  "allServices": "كل الخدمات",
+  "customerConsultations": "استشارات العملاء",
+  "profile": "الملف الشخصي",
+  "complete": "أكمل الملف",
+  "logout": "تسجيل الخروج"
+},
+  "menu":{
+    "websiteCategories":"التصنيفات",
+    "websiteCategoriesCount":"استشارة",
+    "websiteExploreCategories":"استكشاف جميع الفئات",
+    "websiteHome":"الرئيسية",
+    "websiteServices":"الخدمات",
+    "websiteConsultants":"الاستشاريين",
+    "websiteConsultations":"الاستشارات",
+    "websiteBlogs":"المدونات",
+    "websiteEnterprise":"تواصل معنا"
+  },
+
+
+  "table":{
+    "id":"التسلسل",
+    "action":"الإجراء",
+    "bankName":"اسم البنك",
+    "bankImg":"شعار البنك",
+    "total": "الإجمالي",
+    "price": "السعر",
+    "cost": "التكلفة",
+    "item": "العنصر",
+    "category": "الفئة",
+    "itemNumber": "رقم العنصر",
+    "max":"الحد الأقصى",
+    "accountNumber":"رقم الحساب",
+    "ibanNumber":"رقم الاي بان",
+    "swiftNumber":"رقم السويفت"
+  },
+  "actions":{
+    "edit":"تعديل",
+    "delete":"حذف"
+  },
+"uploader": {
+  "title": "انقر أو اسحب لرفع الملفات",
+  "cover": "صورة الغلاف",
+  "serviceImage": "صور الخدمة",
+  "attachment": "مرفق"
+},
+  "heading":{
+    "CreateConsultation": "إنشاء استشارة",
+    "consultationDetails": "تفاصيل الاستشارة",
+    "offerDetails": "تفاصيل العرض",
+    "all": "الكل",
+    "pending": "قيد الانتظار",
+    "offered": "العروض",
+    "cancelled": "ملغي",
+    "CreateService":"إنشاء خدمة",
+    "Services":"الخدمات",
+    "Portolios" :"محفظة الاعمال",
+    "wallet":"المحفظة",
+    "history":"سجل الدفع",
+    "contract":"قيد التنفيذ",
+    "completed":"المكتمل",
+    "statistics":[
+        {
+          "title":  "إجمالي الاستشارات",
+          "number" : 1.7
+        },
+        {
+          "title":  "إجمالي العروض",
+          "number" : 1.7
+        },
+        {
+          "title":  "قيد التنفيذ",
+          "number" : 1.7
+        },
+        {
+          "title":  "إجمالي الزوار",
+          "number" : 1.7
+        }
+      ],
+      "accountSetting" : {
+        "email":"تغير البريد الالكتروني",
+        "pass" : "تغير كلمة السر",
+        "completeProfile" : "إكمال الملف الشخصي",
+        "changeName":"تغير الاسم",
+        "currentMail":"البريد الالكتروني الحالي"
+
+      },
+      "updateProfile":{
+        "personalInformation":"المعلومات الشخصية",
+        "portfolio":"محفظة الاعمال"
+      },
+      "images" : "الصور",
+      "pdf":"الملفات",
+      "waitingForApprovalTitle1":"مرحباً بكم معنا !<br/> شكرًا لانضمامك إلينا. سيقوم فريقنا بمراجعة ملفك الشخصي والتواصل معك قريبًا لتحديد موعد المقابلة.<br/>تابع بريدك الإلكتروني.",
+       "waitingForApprovalTitle2":"الوصول مقيد — هذه الصفحة متاحة للاستشاريين فقط."
+  },
+  "add":"إضافة",
+  "view":"عرض",
+  "delete":"حذف",
+  "edit":"تعديل",
+"button": {
+  "verify": "تحقق",
+  "resend": "إعادة الإرسال",
+  "send": "إرسال",
+  "delete": "حذف",
+  "charge": "شحن",
+  "update": "تحديث",
+  "updateOffer": "تحديث العرض",
+  "acceptOffer": "قبول العرض",
+  "AddPortolio":"اضافة محفظة",
+  "UpdateProject":"تعديل المحفظة",
+  "addAddon": "إضافة ميزة",
+  "continue": "متابعة",
+  "create": "إنشاء",
+  "submit": "إرسال",
+  "close": "إغلاق",
+  "accept": "قبول",
+  "reject": "رفض",
+  "buy": "شراء",
+  "apply": "تقديم",
+  "copy": "نسخ",
+  "createConsultation": "إنشاء استشارة",
+  "details": "التفاصيل",
+  "register": "تسجيل",
+  "en": "الإنجليزية",
+  "ar": "العربية",
+  "add": "إضافة",
+  "save": "حفظ",
+  "back": "رجوع",
+  "confirm": "تأكيد",
+  "disable": "تعطيل",
+  "logout": "تسجيل الخروج",
+  "login": "تسجيل الدخول",
+  "cancel": "إلغاء",
+  "edit": "تعديل",
+  "editInvoice": "تعديل الفاتورة",
+  "uploadFile": "رفع الملفات",
+  "pickColor": "اختيار لون",
+  "AddProject": "إضافة مشروع",
+  "DeletePortfolio": "نعم، احذفه!",
+  "CancelPortfolio": "إلغاء",
+  "ChangeEmail": "تغيير البريد الإلكتروني",
+  "successUpdateEmail": "حسنًا",
+  "cancelLogoutAfterSuccessEmail": "إلغاء",
+  "ChangePass": "تغيير كلمة المرور",
+  "SaveCompleteProfile": "حفظ",
+  "NextUpgrade": "التالي",
+  "AddPersonalInformation": "إضافة",
+  "GoAccount": "الذهاب إلى الحساب",
+  "UpgradeMore": "الترقية أكثر",
+  "PostConsultation": "نشر الاستشارة",
+  "LoginAndSignUp": "تسجيل الدخول / التسجيل",
+  "WebsiteContactUs": "تواصل معنا",
+  "WebsiteUserDashboard": "لوحة تحكم المستخدم",
+  "WebsiteSearch": "بحث",
+  "JoinAsConsultation": "انضم كاستشاري",
+  "keepInTouch": "ابق على تواصل",
+  "Filter": "فلترة",
+  "ViewProfile": "عرض الملف الشخصي",
+  "Message": "رسالة",
+  "ApplyFilter": "تطبيق الفلتر",
+  "ApplyFilter2": "تطبيق الفلتر",
+  "ApplyNow": "قدّم الآن",
+  "ResetFilter": "إعادة تعيين الفلتر",
+  "AssignConsultation": "تعيين استشارة",
+  "MoreDetails": "مزيد من التفاصيل",
+  "SendMessage": "إرسال الرسالة",
+  "change":"تغير"
+},
+
+
+"consultation": {
+  "title": "تفاصيل الاستشارة",
+  "offers": "العروض",
+  "report": "تقرير",
+  "chat": "محادثة",
+  "deliverable": "الملف المُسلَّم",
+  "closure": "طلب الإغلاق"
+},
+
+"service": {
+  "title": "تفاصيل الخدمة",
+  "addons":"الاضافات",
+  "offers": "العروض",
+  "report": "تقرير",
+  "chat": "محادثة",
+  "deliverable": "الملف المُسلَّم",
+  "closure": "طلب الإغلاق"
+},
+
+"description": "الوصف",
+"images": "الصور",
+"link": "الرابط",
+"features": "الميزات",
+"name": "الاسم",
+"duration": "المدة",
+"days": "أيام",
+"sar": "ريال",
+
+"continue": {
+  "title": "متابعة",
+  "reading": "تابع القراءة"
+},
+
+
+  "paymentReason":"سبب الدفع",
+  "paymentType":"نوع الدفع",
+  "date":"التاريخ",
+  "time":"الوقت",
+  "subtotal":"الاجمالي",
+
+  "hint":"عرض مثال توضيحي",
+  "input": {
+    "lang":{
+      "ar":"(عربي)",
+      "en":"(إنجليزي)"
+    },
+  "label": {
+  "serviceName": "اسم الخدمة",
+  "servicePrice": "سعر الخدمة",
+  "serviceDuration": "مدة تسليم الخدمة",
+  "serviceDescription": "وصف الخدمة",
+  "serviceCategory": "تخصص الخدمة",
+  "deliveryTime": "وقت التسليم",
+  "serviceImage": "صورة الخدمة",
+  "reason": "السبب",
+  "comment": "تعليق",
+  "amount": "المبلغ",
+  "cause": "السبب",
+  "message": "رسالة",
+  "title": "العنوان",
+  "price": "السعر",
+  "duration": "المدة",
+  "name": "الاسم",
+  "max": "الحد الأقصى",
+  "email": "البريد الإلكتروني",
+  "newEmail" :"البريد الالكتروني الجديد",
+  "password": "كلمة المرور",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "otp": "رمز التحقق",
+  "PositionTitle": "المسمى الوظيفي",
+  "CompanyName": "اسم الشركة",
+  "ProjectName": "اسم المشروع",
+  "EmployeeType": "نوع الموظف",
+  "ProjectLink": "رابط المشروع",
+  "DateFrom": "من تاريخ",
+  "DateTo": "إلى تاريخ",
+  "description": "الوصف",
+  "NewEmail": "البريد الإلكتروني الجديد",
+  "NewPass": "كلمة المرور الجديدة",
+  "FullName": "الاسم الكامل",
+  "Experience": "الخبرة",
+  "HourRate": "الأجر بالساعة / بالدولار",
+  "Bio": "نبذة",
+  "Category": "الفئة",
+  "category": "الفئة",
+  "specialization": "التخصص",
+  "Specializations": "التخصصات",
+  "consultationTitle": "عنوان الاستشارة",
+  "deliveryRange": "نطاق التسليم",
+  "costRange": "نطاق التكلفة",
+  "projectLink": "رابط المشروع",
+  "Skills": "المهارات",
+  "details": "التفاصيل",
+  "Country": "الدولة",
+  "City": "المدينة",
+  "MobileNumber": "رقم الجوال",
+  "newPassword": "كلمة المرور الجديدة",
+  "addFeature": "إضافة ميزة",
+  "EnterYourEmail": "أدخل بريدك الإلكتروني *",
+  "EnterPriseName": "الاسم *",
+  "EnterPriseEmail": "البريد الإلكتروني *",
+  "EnterPriseCategory": "الفئة *",
+  "EnterPriseSpecializations": "التخصصات *",
+  "EnterPriseSubject": "الموضوع (اختياري)",
+  "EnterPriseMessage": "الرسالة *",
+  "": "البحث حسب الكلمة المفتاحية",
+  "profilePhotoTitle":"صورة الملف الشخصي",
+  "profilePhotoText":"تحميل صورة جديدة",
+  "attachmentTitle":"المرفقات",
+  "attachmentText":"اضافة مرفقات",
+  "coverTitle":"الغلاف",
+  "coverText":"اضافة غلاف",
+  "profileCvTitle":"السيرة الذاتية",
+  "profileCvText":"تحميل السيرة الذاتية",
+  "experienceLevel":"مستوي الخبرة",
+  "priceHourRange":"نطاق سعر الساعة",
+  "timeFrame":"الفترة الزمنية",
+  "keywordOrTitle":"الكلمة الرئيسية او العنوان"
+  },
+  "validation":{
+      "required":"هذا الحقل مطلوب",
+      "email":"يجب أن يكون البريد الإلكتروني صالحًا",
+      "minLength": "يجب ألا يقل عن {{count}} أحرف",
+      "password":{
+        "min":"يجب أن يكون على الأقل 8 أحرف",
+        "pattern":"يجب أن يحتوي على أحرف صغيرة وكبيرة ورقم"
+      },
+      "strongPassword": "يجب أن تحتوي كلمة المرور على حرف كبير وحرف صغير ورقم",
+      "passwordsMustMatch": "كلمة المرور وتأكيدها غير متطابقين",
+      "invalidUrl":"العنوان غير صالح"
+    },
+  "placeholder":"ادخل {{label}}",
+  "error":{
+      "required":"{{label}} مطلوب "
+    }
+},
+
+
+"login": {
+  "title": "تسجيل الدخول إلى حسابك",
+  "dontHaveAccount": "ليس لديك حساب؟",
+  "signUp": "إنشاء حساب",
+  "forgotPassword": "هل نسيت كلمة المرور؟"
+},
+
+"register": {
+  "title": "سجّل الدخول إلى حسابك",
+  "haveAccount": "هل لديك حساب بالفعل؟",
+  "signIn": "تسجيل الدخول",
+  "userAgreement": "من خلال الانضمام، فإنك توافق على <terms>الشروط والأحكام</terms> الخاصة بـ Plus 10 وعلى تلقي رمز تحقق OTP منا أحيانًا. يرجى قراءة <privacyPolicy>سياسة الخصوصية</privacyPolicy> لمعرفة كيفية استخدامنا لبياناتك الشخصية."
+},
+
+
+"otp": {
+  "titleReset": "إعادة تعيين كلمة المرور لحسابك",
+  "titleVerify": "تأكيد حسابك",
+  "login": "تسجيل الدخول",
+  "desc": "تم إرسال رمز التحقق (OTP) بنجاح إلى عنوان بريدك الإلكتروني. يرجى إدخاله أدناه للمتابعة.",
+  "didntReceive": "لم يصلك رمز التحقق؟",
+  "resend": "إعادة إرسال الرمز"
+},
+
+
+"or":"أو",
+"SAR":"ر.س",
+  "from":"من",
+  "incorporation":"من التأسيس",
+    "billValue":"قيمة الفاتورة",
+    "price":"السعر",
+    "totalValue":"القيمة الإجمالية",
+    "count":"العدد"
+  }
