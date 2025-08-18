@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { ConfigProvider } from 'antd';
 import arEG from 'antd/locale/ar_EG';
 import enUS from 'antd/locale/en_US';
-import frFR from 'antd/locale/fr_FR';
 import { colorPrimary, colorSecondary, font } from '../utils/constant';
 
 interface IProps {
@@ -29,15 +28,7 @@ const AntdProvider: FC<IProps> = ({ children }) => {
       <ConfigProvider
         theme={theme}
         direction={direction}
-        locale={
-          lang === 'ar'
-            ? arEG
-            : lang === 'en'
-            ? enUS
-            : lang === 'fr'
-            ? frFR
-            : enUS
-        }
+        locale={lang === 'ar' ? arEG : lang === 'en' ? enUS : enUS}
       >
         {children}
       </ConfigProvider>

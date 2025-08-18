@@ -1,14 +1,5 @@
 import { Route, Routes } from 'react-router';
-import {
-  ForgetPassword,
-  Login,
-  NotFound,
-  OtpRegister,
-  OtpResetPassword,
-  Register,
-  Unauthorized,
-  ResetPassword
-} from '../pages';
+import { Login, NotFound, Unauthorized } from '../pages';
 import MainRoutes from './MainRoutes';
 import RequireBack from '../guards/ReqiureBack';
 
@@ -20,7 +11,7 @@ const AppRoutes = () => {
       <Routes>
         <Route element={<RequireBack />}>
           <Route path="/login" element={<Login />} />
-          <Route path="/forgot-password">
+          {/* <Route path="/forgot-password">
             <Route index element={<ForgetPassword />} />
             <Route path="otp" element={<OtpResetPassword />} />
           </Route>
@@ -28,7 +19,7 @@ const AppRoutes = () => {
             <Route index element={<Register />} />
             <Route path="otp" element={<OtpRegister />} />
           </Route>
-          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} /> */}
         </Route>
 
         {/* super admin routes  */}

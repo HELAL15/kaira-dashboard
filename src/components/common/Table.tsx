@@ -8,6 +8,7 @@ import NewActions from './NewActions';
 import clsx from 'clsx';
 import useFetch from '../../hooks/useFetch';
 import { useSearchParams } from 'react-router';
+import Loading from './Loading/Loading';
 
 /**
  * ==> props interface
@@ -182,7 +183,8 @@ const CustomTable: FC<IProps> = ({
             className={clsx(`mt-4 ${customClass}`)}
             loading={{
               spinning: loading,
-              size: 'large'
+              size: 'large',
+              indicator: <Loading />
             }}
             style={{
               ['--primary' as string]: color

@@ -1,9 +1,8 @@
 import { FC, memo, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Avatar, Menu as MenuAntd } from 'antd';
+import { Menu as MenuAntd } from 'antd';
 import { IoClose, IoWalletOutline } from 'react-icons/io5';
 import { CgPlayListAdd, CgWorkAlt } from 'react-icons/cg';
-import { VscChecklist } from 'react-icons/vsc';
 
 import type { MenuProps } from 'antd';
 import { useMediaQuery } from 'react-responsive';
@@ -42,7 +41,7 @@ const Menu: FC<IProps> = ({
   const data = useSelector((state: RootState) => state.user);
   const { data: user } = data || {};
 
-  const { type, name, image } = user || {};
+  const { type } = user || {};
 
   // const [selectedKey, setSelectedKey] = useState<string>(location.pathname);
   const isMobileOrTablet = useMediaQuery({ query: '(max-width: 991px)' });
@@ -79,7 +78,7 @@ const Menu: FC<IProps> = ({
       ),
       children: [
         {
-          key: 'products',
+          key: '/products',
           label: (
             <NavLink
               className={({ isActive }) =>
@@ -104,7 +103,42 @@ const Menu: FC<IProps> = ({
               {t('aside.createProduct') || 'Completed'}
             </NavLink>
           ),
-          icon: <VscChecklist className="!text-xl" />
+          icon: <CgPlayListAdd className="!text-xl" />
+        }
+      ]
+    },
+    {
+      key: '/admins',
+      icon: <CgWorkAlt className="!text-xl" />,
+      label: <span className="text-base font-normal">{t('aside.admins')}</span>,
+      children: [
+        {
+          key: '/admins',
+          label: (
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? 'font-semibold' : 'font-medium'
+              }
+              to="/admins"
+            >
+              {t('aside.admins')}
+            </NavLink>
+          ),
+          icon: <IoIosList className="!text-xl" />
+        },
+        {
+          key: '/admins/create',
+          label: (
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? 'font-semibold' : 'font-medium'
+              }
+              to="/admins/create"
+            >
+              {t('aside.createAdmin') || 'Completed'}
+            </NavLink>
+          ),
+          icon: <CgPlayListAdd className="!text-xl" />
         }
       ]
     },
@@ -124,117 +158,35 @@ const Menu: FC<IProps> = ({
       )
     },
 
-    ...(['consultant', 'pre-consultant', 'user'].includes(type)
-      ? [
-          {
-            key: '/dashboard/my-own-services',
-            icon: <CgWorkAlt className="!text-xl" />,
-            label: (
-              <span className="text-base font-normal">
-                {t('aside.myOwnServices')}
-              </span>
-            ),
-            children: ['pre-consultant', 'user'].includes(type)
-              ? [
-                  {
-                    key: '/dashboard/my-own-services/contract',
-                    label: (
-                      <NavLink
-                        className={({ isActive }) =>
-                          isActive ? 'font-semibold' : 'font-medium'
-                        }
-                        to="/dashboard/my-own-services/contract"
-                      >
-                        {t('aside.contract')}
-                      </NavLink>
-                    ),
-                    icon: <IoIosList className="!text-xl" />
-                  },
-                  {
-                    key: '/dashboard/my-own-services/completed',
-                    label: (
-                      <NavLink
-                        className={({ isActive }) =>
-                          isActive ? 'font-semibold' : 'font-medium'
-                        }
-                        to="/dashboard/my-own-services/completed"
-                      >
-                        {t('aside.completed') || 'Completed'}
-                      </NavLink>
-                    ),
-                    icon: <VscChecklist className="!text-xl" />
-                  }
-                ]
-              : [
-                  {
-                    key: '/dashboard/my-own-services/create',
-                    label: (
-                      <NavLink
-                        className={({ isActive }) =>
-                          isActive ? 'font-semibold' : 'font-medium'
-                        }
-                        to="/dashboard/my-own-services/create"
-                      >
-                        {t('aside.create')}
-                      </NavLink>
-                    ),
-                    icon: <CgPlayListAdd className="!text-xl" />
-                  },
-                  {
-                    key: '/dashboard/my-own-services/all',
-                    label: (
-                      <NavLink
-                        className={({ isActive }) =>
-                          isActive ? 'font-semibold' : 'font-medium'
-                        }
-                        to="/dashboard/my-own-services/all"
-                      >
-                        {t('aside.allServices') || 'All Services'}
-                      </NavLink>
-                    ),
-                    icon: <IoIosList className="!text-xl" />
-                  },
-                  {
-                    key: '/dashboard/my-own-services/contract',
-                    label: (
-                      <NavLink
-                        className={({ isActive }) =>
-                          isActive ? 'font-semibold' : 'font-medium'
-                        }
-                        to="/dashboard/my-own-services/contract"
-                      >
-                        {t('aside.contract')}
-                      </NavLink>
-                    ),
-                    icon: <IoIosList className="!text-xl" />
-                  },
-                  {
-                    key: '/dashboard/my-own-services/completed',
-                    label: (
-                      <NavLink
-                        className={({ isActive }) =>
-                          isActive ? 'font-semibold' : 'font-medium'
-                        }
-                        to="/dashboard/my-own-services/completed"
-                      >
-                        {t('aside.completed') || 'Completed'}
-                      </NavLink>
-                    ),
-                    icon: <VscChecklist className="!text-xl" />
-                  }
-                ]
-          }
-        ]
-      : [])
+    ...(['consultant', 'pre-consultant', 'user'].includes(type) ? [] : [])
   ];
 
-  const itemKeys = items
-    .filter((item) => item !== null)
-    .map((item) => item.key);
+  // const itemKeys = items
+  //   .filter((item) => item !== null)
+  //   .map((item) => item.key);
+  // Helper function to extract all keys including children
+  const getAllKeys = (menuItems: MenuItem[] = []): string[] => {
+    const keys: string[] = [];
+
+    menuItems.forEach((item) => {
+      if (!item) return;
+
+      if ('key' in item && typeof item.key === 'string') {
+        keys.push(item.key);
+      }
+
+      if ('children' in item && Array.isArray(item.children)) {
+        keys.push(...getAllKeys(item.children as MenuItem[]));
+      }
+    });
+
+    return keys;
+  };
+
+  const allKeys = getAllKeys(items);
 
   const selectedKey =
-    itemKeys
-      .filter((key): key is string => key !== undefined)
+    allKeys
       .filter((key) => location.pathname.startsWith(key))
       .sort((a, b) => b.length - a.length)[0] || '/';
 
@@ -250,10 +202,9 @@ const Menu: FC<IProps> = ({
               }`
             )}
           >
-            <span>PLUS</span>
-            <span className="text-secondary">10</span>
+            <span>KAIRA</span>
           </p>
-          <Avatar src={image} size={collapsed ? 50 : 90} shape="circle" />
+          {/* <Avatar src={image} size={collapsed ? 50 : 90} shape="circle" />
           <div className=" text-center">
             <h2
               className={cn(
@@ -271,12 +222,12 @@ const Menu: FC<IProps> = ({
             >
               {type}
             </p>
-          </div>
+          </div> */}
         </div>
 
         <button
           onClick={toggleClose}
-          className=" lg:hidden absolute cursor-pointer z-50 ltr:-right-2 rtl:-left-2 top-14 rounded-full shadow-2xs grid place-items-center bg-primary text-white duration-300 hover:bg-secondary hover:text-white size-8 text-center"
+          className=" lg:hidden absolute cursor-pointer z-50 ltr:-right-2 rtl:-left-2 top-10 rounded-full shadow-2xs grid place-items-center bg-primary text-white duration-300 hover:bg-secondary hover:text-white size-8 text-center"
         >
           <IoClose />
         </button>
@@ -285,7 +236,7 @@ const Menu: FC<IProps> = ({
             ''
           ) : (
             <button
-              className="absolute cursor-pointer z-50 ltr:-right-4 rtl:-left-4 top-14 rounded-full shadow-2xs grid place-items-center bg-white duration-300 hover:bg-secondary hover:text-white size-8 text-center"
+              className="absolute cursor-pointer z-50 ltr:-right-4 rtl:-left-4 top-10 rounded-full shadow-2xs grid place-items-center bg-white duration-300 hover:bg-secondary hover:text-white size-8 text-center"
               onClick={toggleCollapsed}
             >
               {collapsed ? (
@@ -301,7 +252,7 @@ const Menu: FC<IProps> = ({
           )}
         </div>
       </div>
-      <nav className=" pt-4 flex-grow overflow-y-auto flex flex-col= justify-center relative">
+      <nav className=" pt-2 flex-grow overflow-y-auto  relative border-t border-gray-light">
         <MenuAntd
           selectedKeys={[selectedKey]}
           mode="inline"

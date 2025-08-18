@@ -4,9 +4,7 @@ import useAuth from '../hooks/useAuth';
 const ReqiureBack = () => {
   const { isLoggedIn } = useAuth();
 
-  return !isLoggedIn ? <Outlet /> : <Navigate to="/dashboard" replace />;
-
-  return <div>ReqiureBack</div>;
+  return !isLoggedIn ? <Outlet /> : <Navigate to="/" replace />;
 };
 
 export default ReqiureBack;

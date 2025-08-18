@@ -13,6 +13,12 @@ export { default as CreateProduct } from './products/CreateProduct';
 export { default as ProductDetails } from './products/ProductDetails';
 export { default as UpdateProduct } from './products/UpdateProduct';
 
+// products 
+export { default as Admins } from './admins/Admins';
+export { default as CreateAdmin } from './admins/CreateAdmin';
+export { default as AdminDetails } from './admins/AdminDetails';
+export { default as UpdateAdmin } from './admins/UpdateAdmin';
+
 //auth
 export { default as Login } from './auth/Login';
 export { default as Register } from './auth/Register';

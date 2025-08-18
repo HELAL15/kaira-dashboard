@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import AuthWrapper from '../../components/common/auth/AuthWrapper';
 import Plus10 from '../../components/ui/Plus10';
 import FormInput from '../../components/common/FormInput';
@@ -92,16 +92,7 @@ const Login = () => {
             >
               <div className="space-y-2 text-center">
                 <Plus10 />
-                <p className="font-bold">{t('login.title')}</p>
-                <p className="text-sm font-medium text-gray flex items-center justify-center gap-2">
-                  <span>{t('login.dontHaveAccount')}</span>
-                  <Link
-                    to={'/register'}
-                    className="!text-sm !text-gray !underline"
-                  >
-                    {t('login.signUp')}
-                  </Link>
-                </p>
+                <p className="font-medium text-gray">{t('login.title')}</p>
               </div>
 
               <div className="space-y-3 w-full">
@@ -120,14 +111,6 @@ const Login = () => {
                     control={control}
                     errors={errors}
                   />
-                  <div className="text-end">
-                    <Link
-                      to={'/forgot-password'}
-                      className="!text-sm !text-gray !underline"
-                    >
-                      {t('login.forgotPassword')}
-                    </Link>
-                  </div>
                 </div>
                 <Button title="login" cx="mt-6 mx-auto" disabled={isPending} />
               </div>
