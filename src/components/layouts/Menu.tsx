@@ -1,16 +1,19 @@
 import { FC, memo, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Menu as MenuAntd } from 'antd';
-import { CgPlayListAdd, CgWorkAlt } from 'react-icons/cg';
+import { CgPlayListAdd } from 'react-icons/cg';
+import { AiOutlineProduct } from 'react-icons/ai';
 
 import type { MenuProps } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa';
-import { RxDashboard } from 'react-icons/rx';
+
 import { cn } from '../../lib/utils';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
 import { IoIosList } from 'react-icons/io';
+import { IoHomeOutline } from 'react-icons/io5';
+import { MdOutlineAdminPanelSettings } from 'react-icons/md';
 /**
  * ==> props interface
  */
@@ -47,7 +50,7 @@ const Menu: FC<IProps> = ({ collapsed, toggleCollapsed, setClose }) => {
   const items: MenuItem[] = [
     {
       key: '/',
-      icon: <RxDashboard className="!text-xl" />,
+      icon: <IoHomeOutline className="!text-xl" />,
       label: (
         <NavLink
           className={({ isActive }) =>
@@ -61,7 +64,7 @@ const Menu: FC<IProps> = ({ collapsed, toggleCollapsed, setClose }) => {
     },
     {
       key: '1',
-      icon: <CgWorkAlt className="!text-xl" />,
+      icon: <AiOutlineProduct className="!text-xl" />,
       label: (
         <span className="text-base font-normal">{t('aside.products')}</span>
       ),
@@ -98,7 +101,7 @@ const Menu: FC<IProps> = ({ collapsed, toggleCollapsed, setClose }) => {
     },
     {
       key: '2',
-      icon: <CgWorkAlt className="!text-xl" />,
+      icon: <MdOutlineAdminPanelSettings className="!text-xl" />,
       label: <span className="text-base font-normal">{t('aside.admins')}</span>,
       children: [
         {

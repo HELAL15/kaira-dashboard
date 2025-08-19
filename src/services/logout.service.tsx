@@ -18,7 +18,6 @@ const useLogoutService = () => {
       removeCookie();
       dispatch(removeUser());
       queryClient.clear();
-      navigate('/');
       persistor.purge();
     }
   });
