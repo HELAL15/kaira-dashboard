@@ -7,6 +7,7 @@ import { AiOutlineProduct } from 'react-icons/ai';
 import type { MenuProps } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa';
+import { PiUsersThree } from 'react-icons/pi';
 
 import { cn } from '../../lib/utils';
 import { useSelector } from 'react-redux';
@@ -64,6 +65,76 @@ const Menu: FC<IProps> = ({ collapsed, toggleCollapsed, setClose }) => {
     },
     {
       key: '1',
+      icon: <MdOutlineAdminPanelSettings className="!text-xl" />,
+      label: <span className="text-base font-normal">{t('aside.admins')}</span>,
+      children: [
+        {
+          key: '/admins',
+          label: (
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? 'font-semibold' : 'font-medium'
+              }
+              to="/admins"
+            >
+              {t('aside.admins')}
+            </NavLink>
+          ),
+          icon: <IoIosList className="!text-xl" />
+        },
+        {
+          key: '/admins/create',
+          label: (
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? 'font-semibold' : 'font-medium'
+              }
+              to="/admins/create"
+            >
+              {t('aside.createAdmin') || 'Completed'}
+            </NavLink>
+          ),
+          icon: <CgPlayListAdd className="!text-xl" />
+        }
+      ]
+    },
+    {
+      key: '2',
+      icon: <PiUsersThree className="!text-xl" />,
+      label: <span className="text-base font-normal">{t('aside.users')}</span>,
+      children: [
+        {
+          key: '/users',
+          label: (
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? 'font-semibold' : 'font-medium'
+              }
+              to="/users"
+            >
+              {t('aside.users')}
+            </NavLink>
+          ),
+          icon: <IoIosList className="!text-xl" />
+        },
+        {
+          key: '/users/create',
+          label: (
+            <NavLink
+              className={({ isActive }) =>
+                isActive ? 'font-semibold' : 'font-medium'
+              }
+              to="/users/create"
+            >
+              {t('aside.createUser') || 'Completed'}
+            </NavLink>
+          ),
+          icon: <CgPlayListAdd className="!text-xl" />
+        }
+      ]
+    },
+    {
+      key: '3',
       icon: <AiOutlineProduct className="!text-xl" />,
       label: (
         <span className="text-base font-normal">{t('aside.products')}</span>
@@ -93,41 +164,6 @@ const Menu: FC<IProps> = ({ collapsed, toggleCollapsed, setClose }) => {
               to="/products/create"
             >
               {t('aside.createProduct') || 'Completed'}
-            </NavLink>
-          ),
-          icon: <CgPlayListAdd className="!text-xl" />
-        }
-      ]
-    },
-    {
-      key: '2',
-      icon: <MdOutlineAdminPanelSettings className="!text-xl" />,
-      label: <span className="text-base font-normal">{t('aside.admins')}</span>,
-      children: [
-        {
-          key: '/admins',
-          label: (
-            <NavLink
-              className={({ isActive }) =>
-                isActive ? 'font-semibold' : 'font-medium'
-              }
-              to="/admins"
-            >
-              {t('aside.admins')}
-            </NavLink>
-          ),
-          icon: <IoIosList className="!text-xl" />
-        },
-        {
-          key: '/admins/create',
-          label: (
-            <NavLink
-              className={({ isActive }) =>
-                isActive ? 'font-semibold' : 'font-medium'
-              }
-              to="/admins/create"
-            >
-              {t('aside.createAdmin') || 'Completed'}
             </NavLink>
           ),
           icon: <CgPlayListAdd className="!text-xl" />

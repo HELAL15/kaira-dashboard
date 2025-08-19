@@ -25,6 +25,7 @@ interface CustomInputProps<T extends FieldValues> {
   hasLabel?: boolean;
   options?: { label: string; value: string }[];
   rowsTextarea?: number;
+  cx?: string;
 }
 const { Password } = Input;
 
@@ -36,7 +37,8 @@ function FormInput<T extends FieldValues>({
   lang = '',
   hasLabel = true,
   options = [],
-  rowsTextarea = 6
+  rowsTextarea = 6,
+  cx
 }: CustomInputProps<T>) {
   const { t } = useTranslation();
 
@@ -56,7 +58,7 @@ function FormInput<T extends FieldValues>({
         const { onChange, value } = field;
 
         return (
-          <fieldset className="w-full">
+          <fieldset className={cn('w-full', cx)}>
             <div className="form-input flex flex-col gap-2">
               {label && hasLabel && (
                 <label htmlFor={name} className="font-semibold text-sm px-1">

@@ -8,7 +8,8 @@
     "products":"المنتجات",
     "admins":"المسؤولون",
     "create":"إنشاء",
-    "update":"تعديل"
+    "update":"تعديل",
+    "users": "المستخدمون"
   },
 
   "aside": {
@@ -17,7 +18,9 @@
     "createProduct":"إنشاء منتج",
     "admins":"المسؤولون",
     "createAdmin":"إنشاء مسؤول",
-    "logout":"تسجيل الخروج"
+    "logout":"تسجيل الخروج",
+    "users": "المستخدمون",
+    "createUser": "إنشاء مستخدم"
   },
   "table":{
     "id":"المعرف",

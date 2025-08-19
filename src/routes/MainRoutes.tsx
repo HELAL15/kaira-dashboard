@@ -6,11 +6,15 @@ import {
   Admins,
   CreateAdmin,
   CreateProduct,
+  CreateUser,
   Home,
   ProductDetails,
   Products,
   UpdateAdmin,
-  UpdateProduct
+  UpdateProduct,
+  UpdateUser,
+  UserDetails,
+  Users
 } from '../pages';
 
 import ProtectedRoute from '../guards/ProtectedRoute';
@@ -26,6 +30,7 @@ const MainRoutes = () => {
           <Route path="/">
             <Route index element={<Home />} />
 
+            {/* products routes  */}
             <Route path="/products">
               <Route index element={<Products />} />
               <Route path="create" element={<CreateProduct />} />
@@ -35,12 +40,23 @@ const MainRoutes = () => {
               </Route>
             </Route>
 
+            {/* admins routes  */}
             <Route path="/admins">
               <Route index element={<Admins />} />
               <Route path="create" element={<CreateAdmin />} />
               <Route path=":adminId">
                 <Route index element={<AdminDetails />} />
                 <Route path="update" element={<UpdateAdmin />} />
+              </Route>
+            </Route>
+
+            {/* users routes  */}
+            <Route path="/users">
+              <Route index element={<Users />} />
+              <Route path="create" element={<CreateUser />} />
+              <Route path=":userId">
+                <Route index element={<UserDetails />} />
+                <Route path="update" element={<UpdateUser />} />
               </Route>
             </Route>
           </Route>
