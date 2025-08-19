@@ -49,7 +49,7 @@ const Table: FC<IProps> = ({
   sperateData = [],
   noPagination = true,
   customClass = '',
-  color = ''
+  color = '',
 }) => {
   // vars
   const [searchParams, setSearchParams] = useSearchParams();
@@ -65,7 +65,7 @@ const Table: FC<IProps> = ({
   const { data: table, isLoading: loading } = useFetch({
     endpoint,
     keys: [endPoint ?? '', pageParam, pageCountParam, query ? query : ''],
-    enabled: !!endPoint
+    enabled: !!endPoint,
   });
 
   const tableDataView = hasSperateData
@@ -84,7 +84,7 @@ const Table: FC<IProps> = ({
               ? index + 1
               : (pageParam - 1) * pageCountParam + index + 1,
 
-          fixed: 'left'
+          fixed: 'left',
         },
         ...cols,
 
@@ -95,8 +95,8 @@ const Table: FC<IProps> = ({
           responsive: ['xs', 'sm', 'md', 'lg', 'xl'],
           render: (id: string, record: FieldValues) =>
             getMenu ? <NewActions menuItems={getMenu(id, record)} /> : null,
-          fixed: 'right'
-        }
+          fixed: 'right',
+        },
       ]
     : [
         {
@@ -108,9 +108,9 @@ const Table: FC<IProps> = ({
               ? index + 1
               : (pageParam - 1) * pageCountParam + index + 1,
 
-          fixed: 'left'
+          fixed: 'left',
         },
-        ...cols
+        ...cols,
       ];
 
   // handle data
@@ -132,7 +132,7 @@ const Table: FC<IProps> = ({
       key: item.id,
       ...item,
       ...dynamicFields,
-      action: item.id
+      action: item.id,
     };
   });
 
@@ -157,7 +157,7 @@ const Table: FC<IProps> = ({
     // }
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
   };
 
@@ -168,7 +168,7 @@ const Table: FC<IProps> = ({
   };
   const rowSelection: TableRowSelection = {
     selectedRowKeys,
-    onChange: onSelectChange
+    onChange: onSelectChange,
   };
 
   return (
@@ -182,10 +182,10 @@ const Table: FC<IProps> = ({
             loading={{
               spinning: loading,
               size: 'large',
-              indicator: <Loading />
+              indicator: <Loading />,
             }}
             style={{
-              ['--primary' as string]: color
+              ['--primary' as string]: color,
             }}
             rowSelection={hasSelectRows ? rowSelection : undefined}
             dataSource={source}
@@ -200,7 +200,7 @@ const Table: FC<IProps> = ({
                     total: table?.total || 0,
                     onChange: handlePaginationChange,
                     onShowSizeChange: handlePaginationChange,
-                    position: ['bottomCenter']
+                    position: ['bottomCenter'],
                   }
                 : false
             }
