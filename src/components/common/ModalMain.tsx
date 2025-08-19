@@ -29,10 +29,10 @@ const ModalMain = ({
       title={title}
       open={isToggle}
       maskClosable={true}
-      destroyOnClose
+      destroyOnHidden
       onCancel={toggle}
       className="dashboard-modal"
-      onClose={toggle}
+      // onClose={toggle}
       footer={null}
       centered
       {...rest}

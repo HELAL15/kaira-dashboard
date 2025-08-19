@@ -4,8 +4,6 @@ export { default as Unauthorized } from './Unauthorized';
 // home page
 export { default as Home } from './Home';
 
-//wallet
-export { default as Wallet } from './wallet/Wallet';
 
 // products 
 export { default as Products } from './products/Products';
@@ -21,12 +19,6 @@ export { default as UpdateAdmin } from './admins/UpdateAdmin';
 
 //auth
 export { default as Login } from './auth/Login';
-export { default as Register } from './auth/Register';
-export { default as ForgetPassword } from './auth/ForgetPassword';
-export { default as OtpResetPassword } from './auth/OtpResetPassword';
-export { default as OtpRegister } from './auth/OtpRegister';
-export { default as ResetPassword } from './auth/ResetPassword';
-
 
 
 

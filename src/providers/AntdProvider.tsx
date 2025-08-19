@@ -10,8 +10,10 @@ interface IProps {
 }
 
 const AntdProvider: FC<IProps> = ({ children }) => {
-  const { i18n } = useTranslation();
-  const lang = i18n.language;
+  const {
+    i18n: { language: lang }
+  } = useTranslation();
+
   const direction = lang === 'ar' ? 'rtl' : 'ltr';
 
   const theme = {
@@ -28,7 +30,7 @@ const AntdProvider: FC<IProps> = ({ children }) => {
       <ConfigProvider
         theme={theme}
         direction={direction}
-        locale={lang === 'ar' ? arEG : lang === 'en' ? enUS : enUS}
+        locale={lang === 'ar' ? arEG : enUS}
       >
         {children}
       </ConfigProvider>

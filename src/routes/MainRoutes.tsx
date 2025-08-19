@@ -10,8 +10,7 @@ import {
   ProductDetails,
   Products,
   UpdateAdmin,
-  UpdateProduct,
-  Wallet
+  UpdateProduct
 } from '../pages';
 
 import ProtectedRoute from '../guards/ProtectedRoute';
@@ -22,7 +21,6 @@ const MainRoutes = () => {
   return (
     <>
       {/* Protected Dashboard Routes */}
-      {/* element={<ProtectedRoute allowedRules={allRules} />} */}
       <Route element={<ProtectedRoute allowedRules={allRules} />}>
         <Route element={<Layout />}>
           <Route path="/">
@@ -45,8 +43,6 @@ const MainRoutes = () => {
                 <Route path="update" element={<UpdateAdmin />} />
               </Route>
             </Route>
-
-            <Route path="wallet" element={<Wallet />} />
           </Route>
         </Route>
       </Route>

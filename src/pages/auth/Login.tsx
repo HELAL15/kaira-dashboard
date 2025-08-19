@@ -1,14 +1,11 @@
 import { useLocation, useNavigate } from 'react-router';
 import AuthWrapper from '../../components/common/auth/AuthWrapper';
-import Plus10 from '../../components/ui/Plus10';
 import FormInput from '../../components/common/FormInput';
-import { FieldValues, useForm } from 'react-hook-form';
+import { type FieldValues, useForm } from 'react-hook-form';
 import Button from '../../components/ui/Button';
 import { loginSchema } from '../../validation/auth/loginSchema';
 import { yupResolver } from '@hookform/resolvers/yup';
 import usePost from '../../hooks/usePost';
-// import getPlatform from '../../utils/getPlatform';
-// import { createDeviceToken } from '../../utils/deviceToken';
 import { Spin } from 'antd';
 import { Loading } from '../../components';
 import { useDispatch } from 'react-redux';
@@ -16,46 +13,38 @@ import { setUser } from '../../store/features/UserSlice';
 
 import useCookie from '../../hooks/useCookie';
 import { useTranslation } from 'react-i18next';
-import Cookies from 'js-cookie';
+import LOGO from '../../components/ui/LOGO';
+import { Form } from '../../components/ui/Form';
 
 const Login = () => {
-  // const platform = getPlatform();
-  // const device_token = createDeviceToken();
-
   const { t } = useTranslation();
-
-  const deviceToken = Cookies.get('device_token');
+  const navigate = useNavigate();
+  const location = useLocation();
+  const dispatch = useDispatch();
+  const { setCookie } = useCookie('token', '');
 
   const formObject: FieldValues = {
     mode: 'all',
     resolver: yupResolver(loginSchema()),
     defaultValues: {
       platform: 'web',
-      device_token: deviceToken || 't'
+      device_token: 't'
     }
   };
 
-  const {
-    control,
-    formState: { errors },
-    handleSubmit,
-    setError
-  } = useForm(formObject);
+  const form = useForm(formObject);
 
-  const navigate = useNavigate();
-  const location = useLocation();
-  const dispatch = useDispatch();
-  const { setCookie } = useCookie('token', '');
+  const { setError } = form || {};
 
   const { mutate: login, isPending } = usePost({
     endpoint: 'users/login',
     onSuccess: (data) => {
       dispatch(setUser(data?.data?.user));
-      const from = location.state?.from || '/dashboard';
+      const from = location.state?.from || '/';
       navigate(from);
       const token = data?.data?.token;
       setCookie(token, {
-        // secure: true,
+        secure: true
         // sameSite: 'strict'
       });
     },
@@ -73,10 +62,6 @@ const Login = () => {
     }
   });
 
-  const onSubmit = (data: FieldValues) => {
-    login(data);
-  };
-
   return (
     <>
       <Spin
@@ -86,35 +71,19 @@ const Login = () => {
       >
         <div className="h-dvh grid place-items-center">
           <AuthWrapper>
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              className="space-y-4 w-full"
-            >
+            <Form form={form} onSubmit={login} cx="space-y-4 w-full">
               <div className="space-y-2 text-center">
-                <Plus10 />
+                <LOGO />
                 <p className="font-medium text-gray">{t('login.title')}</p>
               </div>
 
               <div className="space-y-3 w-full">
-                <FormInput
-                  type="email"
-                  name="email"
-                  label="email"
-                  control={control}
-                  errors={errors}
-                />
-                <div className="space-y-2">
-                  <FormInput
-                    type="password"
-                    name="password"
-                    label="password"
-                    control={control}
-                    errors={errors}
-                  />
-                </div>
+                <FormInput type="email" name="email" label="email" />
+                <FormInput type="password" name="password" label="password" />
+
                 <Button title="login" cx="mt-6 mx-auto" disabled={isPending} />
               </div>
-            </form>
+            </Form>
           </AuthWrapper>
         </div>
       </Spin>

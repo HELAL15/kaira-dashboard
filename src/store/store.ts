@@ -29,6 +29,7 @@ const storage = createIndexedDBStorage({
   storeName: 'reduxStore',
   version: 1,
 });
+
 const persistConfig = {
   key: 'root',
   storage:  storage,

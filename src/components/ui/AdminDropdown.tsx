@@ -1,54 +1,45 @@
-import { Dropdown, message } from 'antd';
+import { Dropdown } from 'antd';
 import { MenuProps } from 'antd/lib';
 import { useTranslation } from 'react-i18next';
-import { HiOutlineLogout } from 'react-icons/hi';
 import { IoHomeOutline } from 'react-icons/io5';
-import { Link, useNavigate } from 'react-router';
-import { useMutation } from '@tanstack/react-query';
-import { AxiosError } from 'axios';
-import Cookies from 'js-cookie';
-// import { useDispatch } from 'react-redux';
+import { Link } from 'react-router';
 
-import { BsThreeDotsVertical } from 'react-icons/bs';
-import { request } from '../../services/api/request';
+import DummyAvatar from '/assets/images/dummy-user.webp';
+
+import Logout from '../common/auth/Logout';
+import Img from './Img';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../store/store';
+import { useMemo } from 'react';
 
 const AdminDropdown = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  // const dispatch = useDispatch();
 
-  const { mutate } = useMutation({
-    mutationFn: () => request.post('user/logout'),
-    onSuccess: (data) => {
-      message.success(data?.data?.message);
-      Cookies.remove('accessTokenAdmin');
-      // dispatch(removeAdmin());
-      // dispatch(removeOrg());
-      navigate('/dashboard/login');
-    },
-    onError: (error) => {
-      message.error(error.message || error.message);
-      if (error instanceof AxiosError) {
-        message.error(error.message || error.message);
-      }
-    }
-  });
+  const { data } = useSelector((state: RootState) => state?.user);
 
-  const handleLogout = () => {
-    mutate();
-    // dispatch(removeAdmin());
-    // dispatch(removeOrg());
-    navigate('/login');
-  };
+  const memoizedUser = useMemo(() => {
+    return data;
+  }, [data]);
+
+  const { name, email, image } = memoizedUser || {};
 
   const items: MenuProps['items'] = [
     {
-      key: '0',
+      label: (
+        <Link to={'/profile'} className="block">
+          <p>{name}</p>
+          <p className="text-gray">{email}</p>
+        </Link>
+      ),
+      key: '0'
+    },
+    {
+      key: '1',
       label: (
         <Link
           target="_blank"
           to={'/'}
-          className="flex items-center gap-1 w-full"
+          className="flex items-center gap-1 w-full py-1"
         >
           <i className="text-xl">
             <IoHomeOutline />
@@ -57,20 +48,13 @@ const AdminDropdown = () => {
         </Link>
       )
     },
+
     {
-      label: (
-        <button
-          onClick={handleLogout}
-          className="flex gap-2 items-center w-full"
-          type="button"
-        >
-          <i className="text-xl">
-            <HiOutlineLogout />
-          </i>
-          <span className="text-sm">{t('logout')}</span>
-        </button>
-      ),
-      key: '1'
+      type: 'divider'
+    },
+    {
+      key: '2',
+      label: <Logout collapsed={false} />
     }
   ];
 
@@ -78,15 +62,20 @@ const AdminDropdown = () => {
     <>
       <Dropdown
         className=" !bg-transparent hover:!bg-transparent cursor-pointer"
-        overlayClassName="dashboard"
+        overlayClassName="dashboard min-w-[180px] "
         menu={{ items }}
         placement="bottomRight"
         trigger={['click']}
         getPopupContainer={(trigger) => trigger.parentElement || document.body}
       >
-        <span>
-          <BsThreeDotsVertical className="text-2xl" />
-        </span>
+        <button className="size-10 rounded-full border border-gray-light">
+          <Img
+            cx="rounded-full object-cover size-full"
+            src={image || DummyAvatar}
+            loading="eager"
+            alt="admin avatar"
+          />
+        </button>
       </Dropdown>
     </>
   );

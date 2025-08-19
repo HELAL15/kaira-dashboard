@@ -1,6 +1,6 @@
 
-export const colorPrimary = '#000'
-export const colorSecondary = '#0FAC6D'
+export const colorPrimary = '#333333'
+export const colorSecondary = '#555555'
 export const font = 'Almarai';
 
 

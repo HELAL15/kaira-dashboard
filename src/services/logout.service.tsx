@@ -22,7 +22,14 @@ const useLogoutService = () => {
       persistor.purge();
     }
   });
-  return { logout, isPending };
+
+  const handleLogout = () => {
+    dispatch(removeUser());
+    navigate('/');
+    logout({});
+  };
+
+  return { handleLogout, isPending };
 };
 
 export default useLogoutService;

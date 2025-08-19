@@ -1,5 +1,5 @@
 import { FC, memo, ReactNode, useState } from 'react';
-import { Table, TableColumnsType } from 'antd';
+import { Table as AntdTable, TableColumnsType } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { ColumnType } from 'antd/es/table';
 import { TableRowSelection } from 'antd/es/table/interface';
@@ -38,7 +38,7 @@ interface TableItem {
 /**
  * ==> Component
  */
-const CustomTable: FC<IProps> = ({
+const Table: FC<IProps> = ({
   cols = [],
   endPoint,
   query,
@@ -67,8 +67,6 @@ const CustomTable: FC<IProps> = ({
     keys: [endPoint ?? '', pageParam, pageCountParam, query ? query : ''],
     enabled: !!endPoint
   });
-
-  console.log(table);
 
   const tableDataView = hasSperateData
     ? sperateData
@@ -177,7 +175,7 @@ const CustomTable: FC<IProps> = ({
     <>
       <section className="pt-0 ">
         <div className={hasContainer ? 'container flex-grow' : 'flex-grow'}>
-          <Table
+          <AntdTable
             size="middle"
             bordered
             className={clsx(`mt-4 ${customClass}`)}
@@ -214,4 +212,4 @@ const CustomTable: FC<IProps> = ({
   );
 };
 
-export default memo(CustomTable);
+export default memo(Table);

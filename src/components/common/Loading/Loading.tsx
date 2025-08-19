@@ -10,7 +10,7 @@ const Loading = ({ cx, mainCx }: { cx?: string; mainCx?: string }) => {
     >
       <div
         className={cn(
-          `w-12 h-12 border-4 border-gray-300 border-t-primary rounded-full animate-spin ${cx}`
+          `size-14 border-3 border-gray-light/40 border-t-primary rounded-full animate-spin ${cx}`
         )}
       />
     </div>

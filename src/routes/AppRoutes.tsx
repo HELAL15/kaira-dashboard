@@ -11,15 +11,6 @@ const AppRoutes = () => {
       <Routes>
         <Route element={<RequireBack />}>
           <Route path="/login" element={<Login />} />
-          {/* <Route path="/forgot-password">
-            <Route index element={<ForgetPassword />} />
-            <Route path="otp" element={<OtpResetPassword />} />
-          </Route>
-          <Route path="/register">
-            <Route index element={<Register />} />
-            <Route path="otp" element={<OtpRegister />} />
-          </Route>
-          <Route path="/reset-password" element={<ResetPassword />} /> */}
         </Route>
 
         {/* super admin routes  */}

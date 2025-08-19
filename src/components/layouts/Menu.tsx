@@ -1,16 +1,13 @@
 import { FC, memo, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Menu as MenuAntd } from 'antd';
-import { IoClose, IoWalletOutline } from 'react-icons/io5';
 import { CgPlayListAdd, CgWorkAlt } from 'react-icons/cg';
 
 import type { MenuProps } from 'antd';
-import { useMediaQuery } from 'react-responsive';
 import { useTranslation } from 'react-i18next';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa';
 import { RxDashboard } from 'react-icons/rx';
 import { cn } from '../../lib/utils';
-import Logout from '../common/auth/Logout';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
 import { IoIosList } from 'react-icons/io';
@@ -20,7 +17,7 @@ import { IoIosList } from 'react-icons/io';
 interface IProps {
   collapsed?: boolean;
   toggleCollapsed?: () => void;
-  setCollapsed: (collapsed: boolean) => void;
+  setCollapsed?: (collapsed: boolean) => void;
   close?: boolean;
   toggleClose?: () => void;
   setClose: (close: boolean) => void;
@@ -30,25 +27,17 @@ type MenuItem = Required<MenuProps>['items'][number];
 /**
  * ==> Component
  */
-const Menu: FC<IProps> = ({
-  collapsed,
-  toggleClose,
-  toggleCollapsed,
-  setClose
-}) => {
+const Menu: FC<IProps> = ({ collapsed, toggleCollapsed, setClose }) => {
   const location = useLocation();
 
-  const data = useSelector((state: RootState) => state.user);
-  const { data: user } = data || {};
+  const { data } = useSelector((state: RootState) => state?.user);
+  const { user } = data || {};
 
   const { type } = user || {};
 
-  // const [selectedKey, setSelectedKey] = useState<string>(location.pathname);
-  const isMobileOrTablet = useMediaQuery({ query: '(max-width: 991px)' });
   useEffect(() => {
-    // setSelectedKey(location.pathname);
     setClose(false);
-  }, [location, isMobileOrTablet, setClose]);
+  }, [location, setClose]);
 
   const {
     t,
@@ -71,7 +60,7 @@ const Menu: FC<IProps> = ({
       )
     },
     {
-      key: '/products',
+      key: '1',
       icon: <CgWorkAlt className="!text-xl" />,
       label: (
         <span className="text-base font-normal">{t('aside.products')}</span>
@@ -108,7 +97,7 @@ const Menu: FC<IProps> = ({
       ]
     },
     {
-      key: '/admins',
+      key: '2',
       icon: <CgWorkAlt className="!text-xl" />,
       label: <span className="text-base font-normal">{t('aside.admins')}</span>,
       children: [
@@ -143,28 +132,9 @@ const Menu: FC<IProps> = ({
       ]
     },
 
-    {
-      key: '/wallet',
-      icon: <IoWalletOutline className="!text-xl" />,
-      label: (
-        <NavLink
-          className={({ isActive }) =>
-            ` ${isActive ? 'font-semibold' : 'font-medium '}`
-          }
-          to="/wallet"
-        >
-          {t('aside.wallet')}
-        </NavLink>
-      )
-    },
-
     ...(['consultant', 'pre-consultant', 'user'].includes(type) ? [] : [])
   ];
 
-  // const itemKeys = items
-  //   .filter((item) => item !== null)
-  //   .map((item) => item.key);
-  // Helper function to extract all keys including children
   const getAllKeys = (menuItems: MenuItem[] = []): string[] => {
     const keys: string[] = [];
 
@@ -204,53 +174,22 @@ const Menu: FC<IProps> = ({
           >
             <span>KAIRA</span>
           </p>
-          {/* <Avatar src={image} size={collapsed ? 50 : 90} shape="circle" />
-          <div className=" text-center">
-            <h2
-              className={cn(
-                `font-semibold ${collapsed ? 'text-sm ' : 'text-base '} `
-              )}
-            >
-              {name}
-            </h2>
-            <p
-              className={cn(
-                ` text-gray-400 font-normal ${
-                  collapsed ? 'text-xs' : 'text-sm'
-                }`
-              )}
-            >
-              {type}
-            </p>
-          </div> */}
         </div>
 
         <button
-          onClick={toggleClose}
-          className=" lg:hidden absolute cursor-pointer z-50 ltr:-right-2 rtl:-left-2 top-10 rounded-full shadow-2xs grid place-items-center bg-primary text-white duration-300 hover:bg-secondary hover:text-white size-8 text-center"
+          className="absolute cursor-pointer hidden z-50 ltr:-right-4 rtl:-left-4 top-10 rounded-full shadow-2xs lg:grid place-items-center bg-white duration-300 hover:bg-secondary hover:text-white size-8 text-center"
+          onClick={toggleCollapsed}
         >
-          <IoClose />
-        </button>
-        <div className="  ">
-          {isMobileOrTablet ? (
-            ''
+          {collapsed ? (
+            <i className="text-lg ">
+              {language === 'ar' ? <FaAngleLeft /> : <FaAngleRight />}
+            </i>
           ) : (
-            <button
-              className="absolute cursor-pointer z-50 ltr:-right-4 rtl:-left-4 top-10 rounded-full shadow-2xs grid place-items-center bg-white duration-300 hover:bg-secondary hover:text-white size-8 text-center"
-              onClick={toggleCollapsed}
-            >
-              {collapsed ? (
-                <i className="text-lg ">
-                  {language === 'ar' ? <FaAngleLeft /> : <FaAngleRight />}
-                </i>
-              ) : (
-                <i className="text-lg ">
-                  {language === 'ar' ? <FaAngleRight /> : <FaAngleLeft />}
-                </i>
-              )}
-            </button>
+            <i className="text-lg ">
+              {language === 'ar' ? <FaAngleRight /> : <FaAngleLeft />}
+            </i>
           )}
-        </div>
+        </button>
       </div>
       <nav className=" pt-2 flex-grow overflow-y-auto  relative border-t border-gray-light">
         <MenuAntd
@@ -261,10 +200,33 @@ const Menu: FC<IProps> = ({
           className="w-full !border-none"
         />
       </nav>
-      {/* logout handler  */}
-      <Logout collapsed={collapsed || false} />
     </>
   );
 };
 
 export default memo(Menu);
+
+// body: {
+//   DEFAULT: "#F9FAFE",
+//   secondary: "#FFFFFF",
+// },
+// primary: {
+//   DEFAULT: "#247DBD",
+//   light:'#EFFAFB',
+//   hover: "#141414",
+//   white: "#FFFFFF",
+// },
+
+// userIo:{
+//   DEFAULT:'#0000000D',
+// },
+// p:{
+//   DEFAULT:'#00000080'
+// },
+
+// accent: {
+//   DEFAULT: "#333333",
+//   hover: "#141414",
+// },
+// light: "#7B7B7B17",
+// star: "#FFAD33",
