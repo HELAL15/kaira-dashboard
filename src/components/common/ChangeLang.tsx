@@ -25,7 +25,6 @@ const ChangeLang = () => {
         options={[
           { label: 'english', value: 'en' },
           { label: 'arabic', value: 'ar' },
-          { label: 'french', value: 'fr' },
         ]}
         className=" w-22 md:w-24 "
         onChange={changeLang}
